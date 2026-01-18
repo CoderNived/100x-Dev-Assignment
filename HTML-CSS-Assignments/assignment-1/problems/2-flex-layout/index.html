@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex Layout</title>
+    <link rel="stylesheet" href="./index.css">
+
+    <style>
+        body{
+            margin: 0;
+        }
+        .container {
+    max-width: 1200px;
+    margin: 20px auto;
+    display: flex;
+    height: 300px;
+    }
+
+/* LEFT: cut bottom-right */
+    .left {
+    flex: 1;
+    background: red;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+
+    clip-path: circle(
+        0 0,
+        100% 0,
+        100% 95%,
+        95% 100%,
+        0 100%
+    );
+    }
+
+/* RIGHT: cut top-left + bottom-left */
+    .right {
+    flex: 2;
+    background: blue;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+
+    clip-path: circle(
+        5% 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 15%
+    );
+    }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left">
+            <h1>Left</h1>
+        </div>
+        <div class="right">
+            <h1>Right</h1>
+        </div>
+    </div>
+</body>
+
+</html>
